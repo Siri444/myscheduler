@@ -4,7 +4,7 @@ Learning to build a Linux CPU scheduler with sched_ext.
 
 ## Status
 - Done: setup and baseline measurements
-- In progress: global FIFO scheduler
+- Done: global FIFO scheduler
 
 ## Credits
 Files in src/ are based on scx_simple from
