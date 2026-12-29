@@ -104,7 +104,7 @@ void BPF_STRUCT_OPS(simple_enqueue, struct task_struct *p, u64 enq_flags)
 	scx_bpf_dsq_insert(p, dsq, slice, enq_flags);
 }
 
-#define BUDGET_NS	12000000ULL	/* 12 ms of interactive time */
+#define BUDGET_NS	4000000ULL	/* 4 ms */
 
 /* one tally per CPU: interactive tasks served in a row */
 struct {
@@ -129,7 +129,7 @@ void BPF_STRUCT_OPS(simple_dispatch, s32 cpu, struct task_struct *prev)
 	}
     if (scx_bpf_dsq_move_to_local(INTERACTIVE_DSQ))
 		return;
-	
+
 	/* no interactive work: don't sit idle */
 	if (scx_bpf_dsq_move_to_local(BATCH_DSQ))
 		*tally = 0;
