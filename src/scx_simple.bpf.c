@@ -104,7 +104,7 @@ void BPF_STRUCT_OPS(simple_enqueue, struct task_struct *p, u64 enq_flags)
 	scx_bpf_dsq_insert(p, dsq, slice, enq_flags);
 }
 
-#define RATIO	4
+#define BUDGET_NS	12000000ULL	/* 12 ms of interactive time */
 
 /* one tally per CPU: interactive tasks served in a row */
 struct {
@@ -123,16 +123,13 @@ void BPF_STRUCT_OPS(simple_dispatch, s32 cpu, struct task_struct *prev)
 		return;
 
 	/* batch's turn, if one is waiting */
-	if (*tally >= RATIO && scx_bpf_dsq_move_to_local(BATCH_DSQ)) {
+	if (*tally >= BUDGET_NS && scx_bpf_dsq_move_to_local(BATCH_DSQ)) {
 		*tally = 0;
 		return;
 	}
-
-	if (scx_bpf_dsq_move_to_local(INTERACTIVE_DSQ)) {
-		(*tally)++;
+    if (scx_bpf_dsq_move_to_local(INTERACTIVE_DSQ))
 		return;
-	}
-
+	
 	/* no interactive work: don't sit idle */
 	if (scx_bpf_dsq_move_to_local(BATCH_DSQ))
 		*tally = 0;
@@ -160,7 +157,15 @@ void BPF_STRUCT_OPS(simple_stopping, struct task_struct *p, bool runnable)
 	if (!tctx)
 		return;
 
-	tctx->run_sum += bpf_ktime_get_ns() - tctx->started_at;
+	u64 ran = bpf_ktime_get_ns() - tctx->started_at;
+	u32 zero = 0;
+	u64 *tally = bpf_map_lookup_elem(&served, &zero);
+
+	/* charge interactive run time against the budget */
+	if (tally && tctx->avg_run < LIMIT_NS && tctx->run_sum < LIMIT_NS)
+		*tally += ran;
+
+	tctx->run_sum += ran;
 
 	/* a CPU hog may never sleep, so count the current run too */
 	

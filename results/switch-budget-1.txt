@@ -1,0 +1,12 @@
+stress-ng: info:  [32499] setting to a 30 secs run per stressor
+stress-ng: info:  [32499] dispatching hogs: 2 cpu, 4 switch
+stress-ng: info:  [32499] note: system has only 303 MB of free memory and swap, recommend using --oom-avoid
+stress-ng: metrc: [32499] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [32499]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [32499] cpu               13576     30.01     11.35      0.02       452.39        1194.80
+stress-ng: metrc: [32499] switch          7085271     29.99      5.43     42.19    236280.90      148793.61
+stress-ng: info:  [32499] skipped: 0
+stress-ng: info:  [32499] passed: 6: cpu (2) switch (4)
+stress-ng: info:  [32499] failed: 0
+stress-ng: info:  [32499] metrics untrustworthy: 0
+stress-ng: info:  [32499] successful run completed in 30.02 secs
