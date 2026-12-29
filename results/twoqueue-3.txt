@@ -1,0 +1,85 @@
+scheduler: enabled
+stress-ng: info:  [12325] setting to a 40 secs run per stressor
+stress-ng: info:  [12325] dispatching hogs: 2 cpu
+stress-ng: info:  [12325] note: system has only 245 MB of free memory and swap, recommend using --oom-avoid
+Wakeup Latencies percentiles (usec) runtime 10 (s) (734 total samples)
+	  50.0th: 11056      (222 samples)
+	  90.0th: 20576      (295 samples)
+	* 99.0th: 21344      (63 samples)
+	  99.9th: 42048      (7 samples)
+	  min=2, max=42014
+Request Latencies percentiles (usec) runtime 10 (s) (734 total samples)
+	  50.0th: 16016      (219 samples)
+	  90.0th: 24672      (294 samples)
+	* 99.0th: 27744      (66 samples)
+	  99.9th: 30688      (7 samples)
+	  min=3597, max=30693
+RPS percentiles (requests) runtime 10 (s) (11 total samples)
+	  20.0th: 65         (3 samples)
+	* 50.0th: 74         (3 samples)
+	  90.0th: 78         (4 samples)
+	  min=62, max=84
+sched delay: message 1297 (usec) worker 10944 (usec)
+current rps: 75.37
+Wakeup Latencies percentiles (usec) runtime 20 (s) (1465 total samples)
+	  50.0th: 11472      (441 samples)
+	  90.0th: 20576      (590 samples)
+	* 99.0th: 21536      (127 samples)
+	  99.9th: 32736      (13 samples)
+	  min=2, max=42014
+Request Latencies percentiles (usec) runtime 20 (s) (1464 total samples)
+	  50.0th: 15504      (439 samples)
+	  90.0th: 24480      (590 samples)
+	* 99.0th: 27552      (129 samples)
+	  99.9th: 30688      (12 samples)
+	  min=3597, max=37833
+RPS percentiles (requests) runtime 20 (s) (21 total samples)
+	  20.0th: 66         (7 samples)
+	* 50.0th: 72         (5 samples)
+	  90.0th: 80         (8 samples)
+	  min=62, max=84
+sched delay: message 1311 (usec) worker 11011 (usec)
+current rps: 80.16
+Wakeup Latencies percentiles (usec) runtime 30 (s) (2132 total samples)
+	  50.0th: 11824      (639 samples)
+	  90.0th: 20640      (869 samples)
+	* 99.0th: 21472      (174 samples)
+	  99.9th: 31328      (19 samples)
+	  min=1, max=42014
+Request Latencies percentiles (usec) runtime 30 (s) (2132 total samples)
+	  50.0th: 16144      (633 samples)
+	  90.0th: 24608      (869 samples)
+	* 99.0th: 27680      (178 samples)
+	  99.9th: 34624      (17 samples)
+	  min=3597, max=40659
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 62         (7 samples)
+	* 50.0th: 69         (9 samples)
+	  90.0th: 79         (12 samples)
+	  min=55, max=84
+sched delay: message 1289 (usec) worker 11468 (usec)
+current rps: 62.51
+Wakeup Latencies percentiles (usec) runtime 30 (s) (2134 total samples)
+	  50.0th: 11792      (639 samples)
+	  90.0th: 20640      (872 samples)
+	* 99.0th: 21472      (174 samples)
+	  99.9th: 31328      (19 samples)
+	  min=1, max=42014
+Request Latencies percentiles (usec) runtime 30 (s) (2134 total samples)
+	  50.0th: 16144      (641 samples)
+	  90.0th: 24608      (869 samples)
+	* 99.0th: 27680      (178 samples)
+	  99.9th: 34624      (17 samples)
+	  min=3597, max=40659
+RPS percentiles (requests) runtime 30 (s) (31 total samples)
+	  20.0th: 62         (7 samples)
+	* 50.0th: 69         (9 samples)
+	  90.0th: 79         (12 samples)
+	  min=55, max=84
+average rps: 71.13
+sched delay: message 0 (usec) worker 0 (usec)
+stress-ng: info:  [12325] skipped: 0
+stress-ng: info:  [12325] passed: 2: cpu (2)
+stress-ng: info:  [12325] failed: 0
+stress-ng: info:  [12325] metrics untrustworthy: 0
+stress-ng: info:  [12325] successful run completed in 40.00 secs
