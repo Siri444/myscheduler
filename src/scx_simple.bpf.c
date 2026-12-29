@@ -84,6 +84,7 @@ s32 BPF_STRUCT_OPS(simple_select_cpu, struct task_struct *p, s32 prev_cpu, u64 w
 	return cpu;
 }
 
+u64 nr_interactive, nr_batch;
 void BPF_STRUCT_OPS(simple_enqueue, struct task_struct *p, u64 enq_flags)
 {
 	struct task_ctx *tctx;
@@ -94,18 +95,47 @@ void BPF_STRUCT_OPS(simple_enqueue, struct task_struct *p, u64 enq_flags)
 	tctx = bpf_task_storage_get(&task_ctxs, p, 0, 0);
 	if (tctx && (tctx->avg_run >= LIMIT_NS || tctx->run_sum >= LIMIT_NS))
 		dsq = BATCH_DSQ;
-
+    if (dsq == BATCH_DSQ)
+		__sync_fetch_and_add(&nr_batch, 1);
+	else
+		__sync_fetch_and_add(&nr_interactive, 1);
 	u64 slice = dsq == BATCH_DSQ ? BATCH_SLICE_NS : SCX_SLICE_DFL;
 
 	scx_bpf_dsq_insert(p, dsq, slice, enq_flags);
 }
 
+#define RATIO	4
+
+/* one tally per CPU: interactive tasks served in a row */
+struct {
+	__uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+	__uint(max_entries, 1);
+	__type(key, u32);
+	__type(value, u64);
+} served SEC(".maps");
 
 void BPF_STRUCT_OPS(simple_dispatch, s32 cpu, struct task_struct *prev)
 {
-		if (scx_bpf_dsq_move_to_local(INTERACTIVE_DSQ))
+		u32 zero = 0;
+	u64 *tally = bpf_map_lookup_elem(&served, &zero);
+
+	if (!tally)
 		return;
-	scx_bpf_dsq_move_to_local(BATCH_DSQ);
+
+	/* batch's turn, if one is waiting */
+	if (*tally >= RATIO && scx_bpf_dsq_move_to_local(BATCH_DSQ)) {
+		*tally = 0;
+		return;
+	}
+
+	if (scx_bpf_dsq_move_to_local(INTERACTIVE_DSQ)) {
+		(*tally)++;
+		return;
+	}
+
+	/* no interactive work: don't sit idle */
+	if (scx_bpf_dsq_move_to_local(BATCH_DSQ))
+		*tally = 0;
 }
 
 
